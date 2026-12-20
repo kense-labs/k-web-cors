@@ -1,6 +1,6 @@
 namespace web_cors;
 import std;
-import .internal.core;
+import .internal.web_cors_core;
 
 struct CorsDecision {
     ok:          bool = false,
@@ -27,17 +27,17 @@ fn check_origin(
     allow_credentials: bool,
     preflight:         bool,
 ) -> CorsDecision {
-    if !core::valid_origin(origin) {
+    if !web_cors_core::valid_origin(origin) {
         return CorsDecision { ok: false, rc: 1, .. };
     }
     if allow_credentials && allow_origin == "*" {
         return CorsDecision { ok: false, rc: 2, .. };
     }
     let wildcard = allow_origin == "*";
-    if !wildcard && !core::list_contains(allow_origin, origin) {
+    if !wildcard && !web_cors_core::list_contains(allow_origin, origin) {
         return CorsDecision { ok: false, rc: 3, .. };
     }
-    if !core::list_contains(allow_methods, method) {
+    if !web_cors_core::list_contains(allow_methods, method) {
         return CorsDecision { ok: false, rc: 4, .. };
     }
     return CorsDecision {

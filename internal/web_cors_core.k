@@ -1,4 +1,4 @@
-namespace core;
+namespace web_cors_core;
 import std;
 
 fn list_contains(csv: const u8[:], item: const u8[:]) -> bool {
