@@ -19,5 +19,16 @@ fn main() {
     // 03: isolated replay
     let r3 = web_cors::check_origin("http://localhost:3000", "GET", "http://localhost:3000", "GET", true, false);
     assert(r3.ok && r3.vary_origin);
+    // diagnostic coverage
+    assert(web_cors::cors_diagnostic(0) == "ok");
+    assert(web_cors::cors_diagnostic(1) == "invalid_request_origin");
+    assert(web_cors::cors_diagnostic(2) == "wildcard_forbidden_with_credentials");
+    assert(web_cors::cors_diagnostic(3) == "origin_not_allowed");
+    assert(web_cors::cors_diagnostic(4) == "method_not_allowed");
+    assert(web_cors::cors_diagnostic(99) == "unknown_cors_error");
+    assert(web_cors::cors_diagnostic(-1) == "unknown_cors_error");
+    // edge coverage
+    let e4 = web_cors::check_origin("bad-origin", "GET", "*", "GET", false, false);
+    assert(!e4.ok && e4.rc == 1 && web_cors::cors_diagnostic(e4.rc) == "invalid_request_origin");
     print("E2E OK");
 }
