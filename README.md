@@ -1,6 +1,6 @@
 # k-web-cors
 
-K0446 · 跨域策略 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0446 · 跨域策略 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Fetch CORS 跨域策略评估：来源白名单匹配、通配符 * 与 Allow-Credentials 互斥约束、方法白名单及预检缓存上限。
 
@@ -11,7 +11,7 @@ Fetch CORS 跨域策略评估：来源白名单匹配、通配符 * 与 Allow-Cr
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_cors;`：
 
 ```sh
-k add kense-labs/k-web-cors --version "^0.1.0"
+k add kense-labs/k-web-cors --version "^0.1.1"
 k lock
 k audit
 ```
