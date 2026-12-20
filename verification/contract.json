@@ -1,0 +1,8 @@
+{
+  "scope": "Fetch CORS 跨域策略评估：来源白名单匹配、通配符 * 与 Allow-Credentials 互斥约束、方法白名单及预检缓存上限。",
+  "domain": "精确来源、通配符来源、凭证开关、请求方法与预检标志组合。",
+  "mutant": [
+    "allow_credentials && allow_origin == \"*\"",
+    "allow_credentials && allow_origin != \"*\""
+  ]
+}
