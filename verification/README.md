@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `4b8a9bcd8b5475ad07ef8a6dcdb43c7ecddd3e4b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e474b14e0cca35f02923cf6512aa13ce1b158067`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Fetch CORS 跨域策略评估：来源白名单匹配、通配符 * 与 Allow-Credentials 互斥约束、方法白名单及预检缓存上限。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 4 个，为假的有 20 个。
 - 输入边界为精确来源、通配符来源、凭证开关、请求方法与预检标志组合。
