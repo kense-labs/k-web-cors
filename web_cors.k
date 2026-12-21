@@ -10,7 +10,7 @@ struct CorsDecision {
     max_age:     i64  = 0,
 }
 
-fn cors_diagnostic(rc: i64) -> const u8[:] {
+inline fn cors_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_request_origin"; }
     if rc == 2 { return "wildcard_forbidden_with_credentials"; }
@@ -19,7 +19,7 @@ fn cors_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_cors_error";
 }
 
-fn check_origin(
+inline fn check_origin(
     origin:            const u8[:],
     method:            const u8[:],
     allow_origin:      const u8[:],
